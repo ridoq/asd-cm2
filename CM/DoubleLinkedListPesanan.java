@@ -7,7 +7,6 @@ public class DoubleLinkedListPesanan {
         return head == null;
     }
 
-    // Menambah data pesanan setelah antrian dihapus/dipanggil
     public void tambahPesanan(Pesanan p) {
         if (isEmpty()) {
             head = tail = new NodePesanan(null, p, null);
@@ -18,19 +17,17 @@ public class DoubleLinkedListPesanan {
         }
     }
 
-    // Sorting Manual (Bubble Sort) berdasarkan Nama Pesanan secara Ascending (A-Z)
     public void sortPesanan() {
         if (isEmpty() || head.next == null) {
-            return; // Tidak perlu disort jika kosong atau hanya 1 pesanan
+            return; 
         }
         boolean swapped;
         do {
             swapped = false;
             NodePesanan current = head;
             while (current.next != null) {
-                // Membandingkan nama pesanan saat ini dengan nama pesanan selanjutnya
                 if (current.pesanan.namaPesanan.compareToIgnoreCase(current.next.pesanan.namaPesanan) > 0) {
-                    // Tukar (Swap) objek pesanan di dalam node
+                    
                     Pesanan temp = current.pesanan;
                     current.pesanan = current.next.pesanan;
                     current.next.pesanan = temp;
@@ -41,7 +38,7 @@ public class DoubleLinkedListPesanan {
         } while (swapped);
     }
 
-    // Fitur 4: Laporan Pesanan dan Hitung Total Pendapatan
+    
     public void laporanPesanan() {
         System.out.println("=============================================");
         System.out.println("LAPORAN PESANAN (URUT NAMA PESANAN)");
@@ -51,7 +48,7 @@ public class DoubleLinkedListPesanan {
             return;
         }
 
-        sortPesanan(); // Panggil fungsi sorting manual sebelum dicetak
+        sortPesanan(); 
 
         System.out.printf("%-15s %-20s %-15s\n", "Kode Pesanan", "Nama Pesanan", "Harga");
         NodePesanan current = head;
@@ -59,7 +56,7 @@ public class DoubleLinkedListPesanan {
         
         while (current != null) {
             System.out.printf("%-15d %-20s %-15d\n", current.pesanan.kodePesanan, current.pesanan.namaPesanan, current.pesanan.harga);
-            totalPendapatan += current.pesanan.harga; // Kalkulasi total pendapatan
+            totalPendapatan += current.pesanan.harga; 
             current = current.next;
         }
         System.out.println("=============================================");

@@ -7,6 +7,17 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         DoubleLinkedListAntrian dllAntrian = new DoubleLinkedListAntrian();
         DoubleLinkedListPesanan dllPesanan = new DoubleLinkedListPesanan();
+
+        System.out.println("Loading data awal...");
+        dllAntrian.tambahAntrian(new Pembeli("Ainra", "08224500000"));
+        dllAntrian.tambahAntrian(new Pembeli("Danra", "08224511111"));
+        dllAntrian.tambahAntrian(new Pembeli("Sanri", "08224522222"));
+        //data pesanan ini opsional bu
+        dllPesanan.tambahPesanan(new Pesanan(125, "Es Degan", 5000));
+        dllPesanan.tambahPesanan(new Pesanan(124, "Mie Goreng", 6000));
+        
+        System.out.println("Data awal berhasil dimuat!\n");
+
         int menu = -1;
 
         do {
@@ -20,10 +31,9 @@ public class Main {
             System.out.println("0. Keluar");
             System.out.print("Pilih menu : ");
             
-            // Validasi input menu
             if(sc.hasNextInt()) {
                 menu = sc.nextInt();
-                sc.nextLine(); // clear buffer
+                sc.nextLine(); 
             } else {
                 System.out.println("Masukkan angka yang valid!");
                 sc.nextLine();
@@ -37,7 +47,7 @@ public class Main {
                     System.out.print("No HP        : ");
                     String noHp = sc.nextLine();
                     
-                    // Implementasi objek dan konstruktor
+                    // Disini code Implementasi objek dan konstruktor
                     Pembeli pembeliBaru = new Pembeli(nama, noHp);
                     dllAntrian.tambahAntrian(pembeliBaru);
                     break;
@@ -47,20 +57,19 @@ public class Main {
                     break;
                     
                 case 3:
-                    // Antrian dihapus dari list dan disimpan di variabel sementara
+                    
                     NodeAntrian antrianDiproses = dllAntrian.hapusAntrian();
                     
                     if (antrianDiproses != null) {
                         System.out.print("Kode Pesanan : ");
                         int kode = sc.nextInt();
-                        sc.nextLine(); // clear buffer
+                        sc.nextLine(); 
                         System.out.print("Nama Pesanan : ");
                         String namaPesanan = sc.nextLine();
                         System.out.print("Harga        : ");
                         int harga = sc.nextInt();
-                        sc.nextLine(); // clear buffer
+                        sc.nextLine(); 
 
-                        // Implementasi objek dan konstruktor
                         Pesanan pesananBaru = new Pesanan(kode, namaPesanan, harga);
                         dllPesanan.tambahPesanan(pesananBaru);
                         

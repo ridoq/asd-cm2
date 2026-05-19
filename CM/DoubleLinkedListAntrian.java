@@ -2,13 +2,12 @@ package CM;
 
 public class DoubleLinkedListAntrian {
     NodeAntrian head, tail;
-    int counterAntrian = 1; // Untuk generate nomor antrian otomatis
+    int counterAntrian = 1; 
 
     public boolean isEmpty() {
         return head == null;
     }
 
-    // Fitur 1: Tambah Antrian
     public void tambahAntrian(Pembeli p) {
         if (isEmpty()) {
             head = tail = new NodeAntrian(null, counterAntrian, p, null);
@@ -21,7 +20,6 @@ public class DoubleLinkedListAntrian {
         counterAntrian++;
     }
 
-    // Fitur 3 (Bagian 1): Hapus Antrian (Konsep Dequeue)
     public NodeAntrian hapusAntrian() {
         if (isEmpty()) {
             System.out.println("Antrian saat ini kosong!");
@@ -34,10 +32,9 @@ public class DoubleLinkedListAntrian {
             head = head.next;
             head.prev = null;
         }
-        return removedNode; // Mengembalikan data antrian yang dipanggil
+        return removedNode; 
     }
 
-    // Fitur 2: Cetak Antrian
     public void cetakAntrian() {
         System.out.println("=============================================");
         System.out.println("Daftar Antrian Pembeli");
